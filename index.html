@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Last Memory Auction | Obsidian Vertical Studio</title>
+  <meta name="description" content="The Last Memory Auction (Episode 1: Bid #409) by Obsidian Vertical Studio. Native 9:16 neo-noir cyberpunk anime vertical drama, zero-budget AI production studio kit, and commercial pilot commissions.">
+  <meta property="og:title" content="The Last Memory Auction | Episode 1: Bid #409">
+  <meta property="og:description" content="Native 9:16 cyberpunk anime vertical drama built on a zero-budget multi-model AI pipeline. Watch Episode 1, download the Studio Kit, or commission your vertical pilot.">
+  <meta property="og:image" content="assets/ref_lin.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#08090F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #08090F;
+      --surface-elevated: #0E111C;
+      --surface-panel: #131826;
+      --surface-glass: rgba(8, 9, 15, 0.84);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --border-amber: rgba(245, 166, 35, 0.42);
+      --border-cyan: rgba(0, 229, 255, 0.36);
+      --border-crimson: rgba(230, 57, 70, 0.45);
+      --text-primary: #F4F6FB;
+      --text-muted: #A3AEC4;
+      --accent-amber: #F5A623;
+      --accent-amber-soft: rgba(245, 166, 35, 0.14);
+      --accent-cyan: #00E5FF;
+      --accent-cyan-soft: rgba(0, 229, 255, 0.11);
+      --accent-crimson: #E63946;
+      --accent-crimson-soft: rgba(230, 57, 70, 0.14);
+
+      --font-display: 'Syne', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+
+      /* Strict 3-size body scale below hero H1 & nav brand */
+      --text-heading: clamp(1.75rem, 3.2vw, 2.5rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1180px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(var(--container-max), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Subtle neo-noir falling rain atmosphere (pure CSS, zero JS) */
+    .rain-atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.42;
+    }
+
+    .rain-layer {
+      position: absolute;
+      inset: -120% -20% 0 -20%;
+      background-image: repeating-linear-gradient(
+        104deg,
+        transparent 0,
+        transparent 82px,
+        rgba(0, 229, 255, 0.09) 82px,
+        rgba(0, 229, 255, 0.09) 83px,
+        transparent 83px,
+        transparent 174px,
+        rgba(245, 166, 35, 0.07) 174px,
+        rgba(245, 166, 35, 0.07) 175px
+      );
+      background-size: 260px 260px;
+      animation: rain-fall 14s linear infinite;
+      will-change: transform;
+    }
+
+    .rain-layer--fast {
+      opacity: 0.55;
+      background-image: repeating-linear-gradient(
+        104deg,
+        transparent 0,
+        transparent 118px,
+        rgba(255, 255, 255, 0.07) 118px,
+        rgba(255, 255, 255, 0.07) 119px
+      );
+      background-size: 190px 190px;
+      animation-duration: 9s;
+    }
+
+    @keyframes rain-fall {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-90px, 520px, 0); }
+    }
+
+    /* Fixed Borderless Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid transparent;
+      background-color: transparent;
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), padding 220ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      padding: 0.8rem 0;
+      background-color: var(--surface-glass);
+      border-bottom-color: var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-crimson));
+      box-shadow: 0 0 14px rgba(245, 166, 35, 0.7);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    /* Segmented Language Control */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(14, 17, 28, 0.78);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent-amber);
+      color: #08090F;
+    }
+
+    /* Hero Full-Bleed Cinema Showcase */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: clamp(6.5rem, 12vh, 8.5rem) 0 clamp(4rem, 7vh, 5.5rem);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .hero-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0.34;
+      filter: saturate(1.12) contrast(1.08);
+      transform: scale(1.04);
+    }
+
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 46% at 50% 18%, rgba(0, 229, 255, 0.14), transparent 65%),
+        radial-gradient(ellipse 52% 42% at 50% 72%, rgba(245, 166, 35, 0.12), transparent 70%),
+        linear-gradient(180deg, rgba(8, 9, 15, 0.52) 0%, rgba(8, 9, 15, 0.72) 45%, #08090F 94%);
+    }
+
+    .hero-masthead {
+      text-align: center;
+      max-width: 980px;
+      margin: 0 auto clamp(2.8rem, 5.5vh, 4.2rem);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 7.2vw, 6rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      margin: 0 0 1.25rem;
+      color: var(--text-primary);
+      text-shadow: 0 12px 44px rgba(0, 0, 0, 0.75);
+      animation: title-rise 680ms var(--ease-out) both;
+    }
+
+    .hero-lead {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin: 0 auto 1.9rem;
+      animation: title-rise 680ms 90ms var(--ease-out) both;
+    }
+
+    .hero-lead strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    @keyframes title-rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Primary CTA Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.92rem 1.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 166, 35, 0.75);
+      background: linear-gradient(135deg, #F5A623 0%, #E08214 100%);
+      color: #08090F;
+      font-size: var(--text-body);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(245, 166, 35, 0.24);
+      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), filter 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(245, 166, 35, 0.36);
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-cyan {
+      border-color: rgba(0, 229, 255, 0.6);
+      background: linear-gradient(135deg, #00E5FF 0%, #00B7D6 100%);
+      box-shadow: 0 10px 28px rgba(0, 229, 255, 0.22);
+    }
+
+    .btn-cyan:hover {
+      box-shadow: 0 14px 34px rgba(0, 229, 255, 0.34);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(19, 24, 38, 0.88);
+      color: var(--text-primary);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary--amber {
+      border-color: var(--border-amber);
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .btn-secondary--amber:hover {
+      border-color: var(--accent-amber);
+      background: rgba(245, 166, 35, 0.22);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary--crimson {
+      border-color: var(--border-crimson);
+      background: var(--accent-crimson-soft);
+      color: #FF8C94;
+    }
+
+    .btn-secondary--crimson:hover {
+      border-color: var(--accent-crimson);
+      background: rgba(230, 57, 70, 0.24);
+      color: var(--text-primary);
+    }
+
+    /* Screening Stage (9:16 Vertical Player + Festival Laurels & Dossier) */
+    html[lang="zh-CN"] .hero-title {
+      letter-spacing: 0.04em;
+      line-height: 1.08;
+    }
+
+    .screening-stage {
+      scroll-margin-top: 5.5rem;
+      display: grid;
+      grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
+      gap: clamp(2rem, 4.5vw, 4rem);
+      align-items: center;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(19, 24, 38, 0.86), rgba(10, 12, 20, 0.92));
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .player-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      width: 100%;
+    }
+
+    .vertical-player-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #05060A;
+      border: 1px solid var(--border-amber);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), 0 0 42px rgba(245, 166, 35, 0.14);
+    }
+
+    .vertical-player-shell iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .player-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .player-actions .btn-secondary {
+      flex: 1 1 auto;
+    }
+
+    .screening-quicklinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .screening-dossier {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .dossier-copy {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 60ch;
+    }
+
+    .dossier-quote {
+      margin: 0;
+      padding-left: 1.1rem;
+      border-left: 2px solid var(--accent-crimson);
+      color: var(--text-primary);
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+
+    /* Cinema Festival Laurels (bespoke SVG wreaths, authentic film poster treatment) */
+    .festival-laurels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .laurel-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.45rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+    }
+
+    .laurel-item--link {
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .laurel-item--link:hover {
+      border-color: var(--border-amber);
+      background: rgba(245, 166, 35, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .laurel-item--link .laurel-sub {
+      color: var(--accent-amber);
+    }
+
+    .laurel-wreath {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      color: var(--accent-amber);
+    }
+
+    .laurel-wreath svg {
+      width: 20px;
+      height: 32px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .laurel-name {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .laurel-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .format-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .format-specs strong {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      scroll-margin-top: 4.5rem;
+      padding: clamp(4.5rem, 9vw, 7rem) 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 66ch;
+      margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .section-intro {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Episode 1 Frame Gallery (2K Raw Frames) */
+    .section--stills {
+      padding: clamp(3.5rem, 7vw, 5.25rem) 0;
+      background: linear-gradient(180deg, rgba(14, 17, 28, 0.55) 0%, rgba(8, 9, 15, 0) 100%);
+    }
+
+    .stills-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .still-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-elevated);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+    }
+
+    .still-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58);
+    }
+
+    .still-card--s03:hover { border-color: var(--border-cyan); }
+    .still-card--s08:hover { border-color: var(--border-amber); }
+    .still-card--s14:hover { border-color: var(--border-crimson); }
+
+    .still-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background: #05060A;
+    }
+
+    .still-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 360ms var(--ease-out);
+    }
+
+    .still-card:hover .still-frame img {
+      transform: scale(1.03);
+    }
+
+    .still-slate {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(8, 9, 15, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .still-caption {
+      padding: 1.2rem 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .still-meta {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .still-card--s03 .still-meta { color: var(--accent-cyan); }
+    .still-card--s08 .still-meta { color: var(--accent-amber); }
+    .still-card--s14 .still-meta { color: var(--accent-crimson); }
+
+    .still-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .still-desc {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin: 0.2rem 0 0;
+    }
+
+    /* Characters & World Plates (True 9:16 Showcase) */
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+      margin-bottom: clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .cast-plate {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-elevated);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+
+    .cast-plate:hover {
+      transform: translateY(-4px);
+    }
+
+    .cast-plate--lin:hover { border-color: var(--border-crimson); }
+    .cast-plate--vance:hover { border-color: var(--border-cyan); }
+    .cast-plate--hall:hover { border-color: var(--border-amber); }
+
+    .cast-media {
+      position: relative;
+      aspect-ratio: 9 / 15;
+      overflow: hidden;
+      background: #06070B;
+    }
+
+    .cast-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 360ms var(--ease-out);
+    }
+
+    .cast-plate--hall .cast-media img {
+      object-position: center center;
+    }
+
+    .cast-plate:hover .cast-media img {
+      transform: scale(1.035);
+    }
+
+    .cast-body {
+      padding: 1.35rem 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .cast-name {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .cast-role {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .cast-plate--lin .cast-role { color: var(--accent-crimson); }
+    .cast-plate--vance .cast-role { color: var(--accent-cyan); }
+    .cast-plate--hall .cast-role { color: var(--accent-amber); }
+
+    .cast-desc {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      margin: 0.35rem 0 0;
+    }
+
+    /* 3-Episode Series Arc */
+    .arc-block {
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .arc-heading {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--accent-amber);
+      margin: 0 0 1.5rem;
+    }
+
+    .arc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .arc-episode {
+      padding-top: 1.2rem;
+      border-top: 2px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .arc-episode--active {
+      border-top-color: var(--accent-amber);
+    }
+
+    .arc-ep-meta {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin: 0;
+    }
+
+    .arc-episode--active .arc-ep-meta {
+      color: var(--accent-amber);
+    }
+
+    .arc-ep-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .arc-ep-copy {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Production Pipeline */
+    .pipeline-rail {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pipeline-stage {
+      padding: 1.6rem 1.45rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      position: relative;
+    }
+
+    .pipeline-stage::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 1.45rem;
+      right: 1.45rem;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-cyan), transparent);
+      opacity: 0.65;
+    }
+
+    .pipeline-stage:nth-child(even)::before {
+      background: linear-gradient(90deg, var(--accent-amber), transparent);
+    }
+
+    .pipeline-tools {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin: 0;
+    }
+
+    .pipeline-stage:nth-child(even) .pipeline-tools {
+      color: var(--accent-amber);
+    }
+
+    .pipeline-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .pipeline-desc {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .pipeline-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+      padding: 1.5rem 0 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin: 0 0 0.25rem;
+    }
+
+    .metric-label {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Monetization Hub */
+    .monetization-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .product-panel {
+      padding: clamp(1.75rem, 3.2vw, 2.5rem);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(245, 166, 35, 0.11) 0%, var(--surface-elevated) 44%);
+      border: 1px solid var(--border-amber);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .feature-list li {
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      padding-left: 1.35rem;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 1px;
+      background: var(--accent-amber);
+      transform: rotate(45deg);
+    }
+
+    .price-strip {
+      padding: 1rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.6rem 1.25rem;
+    }
+
+    .price-primary {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--accent-amber);
+    }
+
+    .price-note {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    /* Commission & B2B Panel */
+    .commission-panel {
+      scroll-margin-top: 5.5rem;
+      padding: clamp(1.75rem, 3.2vw, 2.5rem);
+      border-radius: var(--radius-lg);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .tier-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.35rem 1.25rem;
+      padding: 1.2rem 0;
+      border-top: 1px solid var(--border-subtle);
+      align-items: start;
+    }
+
+    .tier-row:first-child {
+      border-top: 0;
+      padding-top: 0.25rem;
+    }
+
+    .tier-name {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .tier-price {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+
+    .tier-desc {
+      grid-column: 1 / -1;
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      margin: 0.25rem 0 0;
+    }
+
+    .tier-meta {
+      grid-column: 1 / -1;
+      font-size: var(--text-sm);
+      color: var(--accent-amber);
+      margin: 0.35rem 0 0;
+      font-weight: 500;
+    }
+
+    .cn-b2b-block {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-cyan);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .cn-b2b-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin: 0;
+    }
+
+    .cn-b2b-copy {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .cn-b2b-copy strong {
+      color: var(--text-primary);
+    }
+
+    /* Interactive Static Brief Builder */
+    .brief-builder {
+      margin-top: 0.5rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .brief-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 0.45rem;
+    }
+
+    .brief-select-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .brief-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .brief-option {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-panel);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .brief-radio:checked + .brief-option {
+      border-color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+      color: var(--text-primary);
+    }
+
+    .brief-radio:focus-visible + .brief-option {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .brief-textarea {
+      width: 100%;
+      min-height: 78px;
+      resize: vertical;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-obsidian);
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .brief-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .brief-textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .brief-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1rem;
+    }
+
+    .brief-feedback {
+      flex: 1 0 100%;
+      font-size: var(--text-sm);
+      color: var(--accent-cyan);
+      margin: 0;
+      min-height: 1.4em;
+    }
+
+    .store-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .store-secondary-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .store-status-note {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .store-status-note strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 2.75rem 0 3.5rem;
+      border-top: 1px solid var(--border-subtle);
+      background: #05060A;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+    }
+
+    .footer-links a {
+      transition: color 180ms var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-amber);
+    }
+
+    /* Mobile-first 9:16 Responsive Adjustments */
+    @media (max-width: 980px) {
+      .screening-stage {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .player-column {
+        width: 100%;
+        max-width: 360px;
+      }
+
+      .vertical-player-shell {
+        max-width: 360px;
+      }
+
+      .stills-strip,
+      .cast-grid,
+      .arc-grid,
+      .monetization-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-rail,
+      .pipeline-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: calc(100% - 1.75rem);
+      }
+
+      .header-inner {
+        gap: 0.75rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .festival-laurels {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+      }
+
+      .pipeline-rail,
+      .pipeline-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .screening-stage {
+        padding: 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rain-layer,
+      .hero-title,
+      .hero-lead {
+        animation: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rain-atmosphere" aria-hidden="true">
+    <div class="rain-layer"></div>
+    <div class="rain-layer rain-layer--fast"></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>OBSIDIAN STUDIO</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#screening" data-i18n="nav_watch">Episode 1</a></li>
+          <li><a href="#world" data-i18n="nav_world">Characters</a></li>
+          <li><a href="#pipeline" data-i18n="nav_pipeline">Pipeline</a></li>
+          <li><a href="#studio-kit" data-i18n="nav_kit">Studio Kit</a></li>
+          <li><a href="#commission" data-i18n="nav_hire">Commission</a></li>
+        </ul>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" id="lang-en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" id="lang-zh" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: HERO SHOWCASE & 9:16 SCREENING STAGE -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/ref_hall.jpg" alt="" width="900" height="1600" fetchpriority="high">
+      </div>
+
+      <div class="container">
+        <div class="hero-masthead">
+          <h1 class="hero-title" id="hero-title" data-i18n="hero_title">THE LAST MEMORY AUCTION</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            <strong>Episode 1: Bid #409.</strong> When stolen human memories are sold to masked elites, rogue archivist Lin puts the auctioneer's erased crime on the block.
+          </p>
+          <a href="#screening" class="btn-primary" data-i18n="hero_cta">Watch Episode 1</a>
+        </div>
+
+        <div class="screening-stage" id="screening">
+          <div class="player-column">
+            <div class="vertical-player-shell">
+              <iframe
+                src="https://www.youtube.com/embed/83F1fBae5vY?rel=0&amp;modestbranding=1"
+                title="The Last Memory Auction — Episode 1: Bid #409 (Official 9:16 Master)"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="player-actions" aria-label="Episode 1 screening links">
+              <a href="https://www.youtube.com/watch?v=83F1fBae5vY" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-secondary--amber" data-i18n="watch_youtube_full">Watch on YouTube (2:21) ↗</a>
+              <a href="https://youtube.com/shorts/83F1fBae5vY" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-i18n="watch_youtube_shorts">YouTube Shorts ↗</a>
+            </div>
+          </div>
+
+          <div class="screening-dossier">
+            <h2 class="dossier-title" data-i18n="dossier_title">Every stolen memory leaves a scar.</h2>
+            <p class="dossier-copy" data-i18n="dossier_copy">
+              Inside the rain-lashed glass dome of the Obsidian Memory Auction Hall, master auctioneer Julian Vance unveils Lot #409: seven uncut minutes ripped from Lin's vanished brother on the night of the Sector 9 Blackout. Outbid at eight million credits, Lin unveils Lot #410, Vance's own surgically erased order, and vaults onto the open neural broadcast lens.
+            </p>
+            <blockquote class="dossier-quote" data-i18n="dossier_quote">
+              "Hand over four-zero-nine. Going once, Julian. Tell me what your own innocence is worth."
+            </blockquote>
+
+            <div class="screening-quicklinks" aria-label="Festival cuts and live voting links">
+              <a href="https://www.youtube.com/watch?v=l8tgoKL0Mi8" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-secondary--crimson" data-i18n="quick_kling_cut">Watch 0:52 Kling 4.5 Cut ↗</a>
+              <a href="https://submit.chromaawards.com/watch/2f8a2f5a-c5a7-4adc-a5c8-1862628e2a93" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-secondary--amber" data-i18n="quick_chroma_vote">Vote Live on Chroma Awards S2 ↗</a>
+            </div>
+
+            <div class="festival-laurels" aria-label="Official festival entries">
+              <a href="https://submit.chromaawards.com/watch/2f8a2f5a-c5a7-4adc-a5c8-1862628e2a93" target="_blank" rel="noopener noreferrer" class="laurel-item laurel-item--link">
+                <div class="laurel-wreath">
+                  <svg viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M16 35C8 30 5 21 7 10M7 28c-3-1-5-4-5-7 3 0 6 2 7 5M6 20c-3-2-4-5-3-8 3 1 5 3 5 6M9 12c-2-3-2-6 0-9 2 2 3 5 2 8"/>
+                  </svg>
+                  <span class="laurel-name">Chroma Awards S2</span>
+                  <svg viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M8 35c8-5 11-14 9-25M17 28c3-1 5-4 5-7-3 0-6 2-7 5M18 20c3-2 4-5 3-8-3 1-5 3-5 6M15 12c2-3 2-6 0-9-2 2-3 5-2 8"/>
+                  </svg>
+                </div>
+                <span class="laurel-sub" data-i18n="laurel_chroma">Vote Live on Entry Page ↗</span>
+              </a>
+
+              <a href="https://www.youtube.com/watch?v=l8tgoKL0Mi8" target="_blank" rel="noopener noreferrer" class="laurel-item laurel-item--link">
+                <div class="laurel-wreath">
+                  <svg viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M16 35C8 30 5 21 7 10M7 28c-3-1-5-4-5-7 3 0 6 2 7 5M6 20c-3-2-4-5-3-8 3 1 5 3 5 6M9 12c-2-3-2-6 0-9 2 2 3 5 2 8"/>
+                  </svg>
+                  <span class="laurel-name">Kling 4.5 Challenge</span>
+                  <svg viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M8 35c8-5 11-14 9-25M17 28c3-1 5-4 5-7-3 0-6 2-7 5M18 20c3-2 4-5 3-8-3 1-5 3-5 6M15 12c2-3 2-6 0-9-2 2-3 5-2 8"/>
+                  </svg>
+                </div>
+                <span class="laurel-sub" data-i18n="laurel_kling">Watch 0:52 Special Cut ↗</span>
+              </a>
+
+              <div class="laurel-item">
+                <div class="laurel-wreath">
+                  <svg viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M16 35C8 30 5 21 7 10M7 28c-3-1-5-4-5-7 3 0 6 2 7 5M6 20c-3-2-4-5-3-8 3 1 5 3 5 6M9 12c-2-3-2-6 0-9 2 2 3 5 2 8"/>
+                  </svg>
+                  <span class="laurel-name">Flick Festival 2027</span>
+                  <svg viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M8 35c8-5 11-14 9-25M17 28c3-1 5-4 5-7-3 0-6 2-7 5M18 20c3-2 4-5 3-8-3 1-5 3-5 6M15 12c2-3 2-6 0-9-2 2-3 5-2 8"/>
+                  </svg>
+                </div>
+                <span class="laurel-sub" data-i18n="laurel_flick">AI Vertical Drama</span>
+              </div>
+            </div>
+
+            <div class="format-specs">
+              <span><strong>1080×1920</strong> 30fps</span>
+              <span><strong>-14 LUFS</strong> Broadcast Mix</span>
+              <span data-i18n="spec_budget"><strong>$0.00</strong> Production Spend</span>
+              <span data-i18n="spec_ip"><strong>100%</strong> Original Score &amp; IP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EPISODE 1 FRAME GALLERY (2K RAW FRAMES) -->
+    <section class="section section--stills" id="stills" aria-labelledby="stills-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-heading" id="stills-heading" data-i18n="stills_heading">Episode 1 Frame Gallery (2K Raw Frames)</h2>
+          <p class="section-intro" data-i18n="stills_intro">
+            Unretouched native 9:16 2K keyframes straight from Episode 1 production—anchored to our character sheets before motion rendering in Kling 4.5 and Veo 3.1.
+          </p>
+        </div>
+
+        <div class="stills-strip">
+          <figure class="still-card still-card--s03">
+            <div class="still-frame">
+              <img src="assets/still_s03.jpg" alt="Shot S03 raw 2K frame: Julian Vance presenting glowing cyan-gold Memory Vial 409 at the holographic podium beneath the glass dome" width="720" height="1280" loading="lazy" decoding="async">
+              <span class="still-slate">S03 · 2K RAW</span>
+            </div>
+            <figcaption class="still-caption">
+              <p class="still-meta" data-i18n="still_s03_meta">Shot S03 · Beat 1 · Lot #409</p>
+              <h3 class="still-title" data-i18n="still_s03_title">Vance Presents Lot #409</h3>
+              <p class="still-desc" data-i18n="still_s03_caption">Beneath the rain-lashed glass dome, Julian Vance unveils seven stolen minutes ripped from the night Sector 9 went dark.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="still-card still-card--s08">
+            <div class="still-frame">
+              <img src="assets/still_s08.jpg" alt="Shot S08 raw 2K frame: Lin raising the cracked crimson-gold Memory Vial 410 before masked auction elites under the obsidian dome" width="720" height="1280" loading="lazy" decoding="async">
+              <span class="still-slate">S08 · 2K RAW</span>
+            </div>
+            <figcaption class="still-caption">
+              <p class="still-meta" data-i18n="still_s08_meta">Shot S08 · Beat 3 · The Twist</p>
+              <h3 class="still-title" data-i18n="still_s08_title">Counter-Bid: Lot #410</h3>
+              <p class="still-desc" data-i18n="still_s08_caption">Outbid in credits, Lin raises the cracked crimson-gold vial pulled from Sector 9 ash—Vance's own erased blackout order.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="still-card still-card--s14">
+            <div class="still-frame">
+              <img src="assets/still_s14.jpg" alt="Shot S14 raw 2K frame: Close-up of Lin in neon rain holding cracked Lot 410 over the glowing cyan neural broadcast lens" width="720" height="1280" loading="lazy" decoding="async">
+              <span class="still-slate">S14 · 2K RAW</span>
+            </div>
+            <figcaption class="still-caption">
+              <p class="still-meta" data-i18n="still_s14_meta">Shot S14 · Beat 4 · Cliffhanger</p>
+              <h3 class="still-title" data-i18n="still_s14_title">Going Once, Julian</h3>
+              <p class="still-desc" data-i18n="still_s14_caption">Poised over the live neural broadcast lens in neon rain, Lin forces Vance to name the price of his own innocence.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CHARACTERS, WORLD & 3-EPISODE SERIES ARC -->
+    <section class="section" id="world" aria-labelledby="world-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-heading" id="world-heading" data-i18n="world_heading">Locked Characters and the Obsidian World</h2>
+          <p class="section-intro" data-i18n="world_intro">
+            Every frame in the series anchors to three native 9:16 2K visual plates, preserving exact wardrobe clasps, lighting chemistry, and architectural symmetry across multi-model video shots.
+          </p>
+        </div>
+
+        <div class="cast-grid">
+          <article class="cast-plate cast-plate--lin">
+            <div class="cast-media">
+              <img src="assets/ref_lin.jpg" alt="Lin, rogue memory archivist in a crimson trench coat with silver crescent hairpin holding cracked crimson-gold Vial 410" width="900" height="1600" loading="lazy">
+            </div>
+            <div class="cast-body">
+              <h3 class="cast-name" data-i18n="lin_name">Lin</h3>
+              <p class="cast-role" data-i18n="lin_role">Rogue Memory Archivist · Counter-Bid Lot #410</p>
+              <p class="cast-desc" data-i18n="lin_desc">
+                Anchored by a glowing silver crescent hairpin, rain-dark crimson trench coat, and luminous amber eyes. She carries Lot #410, a hairline-cracked crimson-gold vial pulsing with the crime Julian Vance paid to erase.
+              </p>
+            </div>
+          </article>
+
+          <article class="cast-plate cast-plate--vance">
+            <div class="cast-media">
+              <img src="assets/ref_vance.jpg" alt="Julian Vance, master auctioneer in charcoal high-collar suit with gold diamond pin holding cyan-gold Vial 409" width="900" height="1600" loading="lazy">
+            </div>
+            <div class="cast-body">
+              <h3 class="cast-name" data-i18n="vance_name">Julian Vance</h3>
+              <p class="cast-role" data-i18n="vance_role">Master Auctioneer · Obsidian House Lot #409</p>
+              <p class="cast-desc" data-i18n="vance_desc">
+                Slicked-back silver-white hair, cold ice-blue gaze, and a tailored charcoal high-collar suit marked by a gold diamond pin. Behind his velvet composure hides the architect of the Sector 9 Blackout.
+              </p>
+            </div>
+          </article>
+
+          <article class="cast-plate cast-plate--hall">
+            <div class="cast-media">
+              <img src="assets/ref_hall.jpg" alt="Interior of the Obsidian Memory Auction Hall with rain-lashed stained glass dome, masked balconies, and cyan holographic podium" width="900" height="1600" loading="lazy">
+            </div>
+            <div class="cast-body">
+              <h3 class="cast-name" data-i18n="hall_name">The Obsidian Memory Auction Hall</h3>
+              <p class="cast-role" data-i18n="hall_role">Sector 9 Arena · Neural Broadcast Dome</p>
+              <p class="cast-desc" data-i18n="hall_desc">
+                A towering gothic-cyberpunk glass dome pelted by neon rain. Shadowed multi-tier balconies hold masked gilded elites overlooking a wet black-marble floor and its open cyan neural emitter ring.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="arc-block">
+          <h3 class="arc-heading" data-i18n="arc_heading">Season 1 Opening Arc: Episodes 1 to 3</h3>
+          <div class="arc-grid">
+            <article class="arc-episode arc-episode--active">
+              <p class="arc-ep-meta" data-i18n="ep1_meta">Episode 1 · 02:21 · Pilot Complete</p>
+              <h4 class="arc-ep-title" data-i18n="ep1_title">Bid #409</h4>
+              <p class="arc-ep-copy" data-i18n="ep1_copy">
+                Lin crashes the Obsidian House to reclaim her brother Ren's final seven minutes. Outbid at eight million, she reveals Vance's excised blackout order and leaps onto the live broadcast lens as lockdown shutters slam shut.
+              </p>
+            </article>
+
+            <article class="arc-episode">
+              <p class="arc-ep-meta" data-i18n="ep2_meta">Episode 2 · 02:15 · Next Release</p>
+              <h4 class="arc-ep-title" data-i18n="ep2_title">The Broadcast Lens</h4>
+              <p class="arc-ep-copy" data-i18n="ep2_copy">
+                A Syndicate sniper sweep shatters Lot #410 mid-trade, streaming eleven seconds of Vance's crime into the balcony. Escaping through flooded shafts with #409, Lin decodes Ren's last memory and spots the City Chancellor's crest on the kill-key.
+              </p>
+            </article>
+
+            <article class="arc-episode">
+              <p class="arc-ep-meta" data-i18n="ep3_meta">Episode 3 · 02:20 · Paywall Hook</p>
+              <h4 class="arc-ep-title" data-i18n="ep3_title">The Seventh Vial</h4>
+              <p class="arc-ep-copy" data-i18n="ep3_copy">
+                Hunted for a 20-million-credit bounty, Lin learns Ren is sedated alive inside a Blanking Ward. A disgraced Julian Vance offers a desperate truce to survive the purge, revealing Vial #1 holds Lin's own erased childhood.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRODUCTION PIPELINE & TOOL STACK -->
+    <section class="section" id="pipeline" aria-labelledby="pipeline-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-heading" id="pipeline-heading" data-i18n="pipeline_heading">Zero-Budget Multi-Model Vertical Pipeline</h2>
+          <p class="section-intro" data-i18n="pipeline_intro">
+            Built to solve the three failure points of solo AI filmmaking: drifting character faces, costly wasted renders, and tedious manual post-production. Every stage runs cleanly from prompt bible to broadcast master.
+          </p>
+        </div>
+
+        <div class="pipeline-rail">
+          <article class="pipeline-stage">
+            <p class="pipeline-tools">Google Flow · Nano Banana 3</p>
+            <h3 class="pipeline-title" data-i18n="stage1_title">2K Character Lock</h3>
+            <p class="pipeline-desc" data-i18n="stage1_desc">
+              Generate three native 9:16 2K reference sheets plus 14 storyboard keyframes with a strict 4-anchor visual lock before spending a single video credit.
+            </p>
+          </article>
+
+          <article class="pipeline-stage">
+            <p class="pipeline-tools">Veo 3.1 · Kling 4.5 · PixVerse V6</p>
+            <h3 class="pipeline-title" data-i18n="stage2_title">Multi-Model Motion</h3>
+            <p class="pipeline-desc" data-i18n="stage2_desc">
+              Match each beat to its strongest engine: PixVerse V6 (720P, watermark-free) for the cold-open hook, Veo 3.1 for sweeping dome and flashback motion, and Kling 4.5 Preview for dramatic acting close-ups.
+            </p>
+          </article>
+
+          <article class="pipeline-stage">
+            <p class="pipeline-tools">Gemini Music · Multi-Speaker TTS</p>
+            <h3 class="pipeline-title" data-i18n="stage3_title">Original Score and SFX</h3>
+            <p class="pipeline-desc" data-i18n="stage3_desc">
+              Pair a Content-ID-free 3-act D-minor 92 BPM soundtrack with word-timed multi-speaker dialogue stems and 12 procedural stereo SFX synthesized in pure NumPy.
+            </p>
+          </article>
+
+          <article class="pipeline-stage">
+            <p class="pipeline-tools">Python · FFmpeg · Pillow</p>
+            <h3 class="pipeline-title" data-i18n="stage4_title">Automated 9:16 Mastering</h3>
+            <p class="pipeline-desc" data-i18n="stage4_desc">
+              One command composites 2.5D rain depth, mobile-safe karaoke ASS subtitles, BGM sidechain ducking, two-pass -14 LUFS loudness mastering, and clean plus contest cuts.
+            </p>
+          </article>
+        </div>
+
+        <div class="pipeline-metrics">
+          <div>
+            <p class="metric-val">$0.00</p>
+            <p class="metric-label" data-i18n="metric1_label">Tested out-of-pocket production budget</p>
+          </div>
+          <div>
+            <p class="metric-val">16 Shots</p>
+            <p class="metric-label" data-i18n="metric2_label">4-act thriller pacing in 140.7 seconds</p>
+          </div>
+          <div>
+            <p class="metric-val">-14 LUFS</p>
+            <p class="metric-label" data-i18n="metric3_label">Two-pass broadcast audio &amp; -1.0 dBTP peak</p>
+          </div>
+          <div>
+            <p class="metric-val">1080×1920</p>
+            <p class="metric-label" data-i18n="metric4_label">Native vertical H.264 master at 30 fps</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MONETIZATION HUB (DIGITAL PRODUCT + HIRE / COMMISSION) -->
+    <section class="section" id="studio-kit" aria-labelledby="monetization-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-heading" id="monetization-heading" data-i18n="monetization_heading">Own the Studio Kit or Commission Your Pilot</h2>
+          <p class="section-intro" data-i18n="monetization_intro">
+            Download the exact runnable pipeline behind Episode 1 to direct your own vertical dramas, or partner with Obsidian Studio for rapid commercial AI shorts, UGC ad batches, and 3-episode B2B pilots.
+          </p>
+        </div>
+
+        <div class="monetization-layout">
+          <!-- ENGINE 1: DIGITAL PRODUCT -->
+          <article class="product-panel" aria-labelledby="kit-title">
+            <h3 class="panel-title" id="kit-title" data-i18n="kit_title">AI Vertical Drama Studio Kit v1</h3>
+            <p class="panel-subtitle" data-i18n="kit_subtitle">
+              Instant zip download with our full prompt architecture, character consistency bible, and automated Python + FFmpeg vertical assembly code. Commercial use cleared for your own films and client work.
+            </p>
+
+            <ul class="feature-list">
+              <li data-i18n="kit_f1">Zero-budget 2-Character Consistency Bible with free-credit rationing matrix and commercial rights cheat sheet.</li>
+              <li data-i18n="kit_f2">Reskinnable 16-Shot Vertical Drama Storyboard &amp; Prompt Pack plus 3-act Content-ID-free BGM prompts.</li>
+              <li data-i18n="kit_f3">Runnable Python + FFmpeg pipeline (generate_voices.py and assemble.py) with 12 procedural stereo SFX, karaoke ASS captions, and -14 LUFS mastering.</li>
+              <li data-i18n="kit_f4">Bonus English and Chinese Freelance Gig &amp; B2B 3-Episode Pilot Pitch Kit ready for immediate use.</li>
+            </ul>
+
+            <div class="price-strip">
+              <span class="price-primary">$9+ / $19–$29</span>
+              <span class="price-note" data-i18n="kit_price_note">Gumroad PWYW · Creem Commercial · 中文版 ¥29.9</span>
+            </div>
+
+            <div class="store-actions">
+              <a href="https://xinyuan8.gumroad.com/l/tayrlx" target="_blank" rel="noopener noreferrer" class="btn-primary" id="store-cta-link" data-i18n="kit_cta">Get Studio Kit v1 on Gumroad ↗</a>
+              <div class="store-secondary-links">
+                <a href="https://drive.google.com/drive/folders/1cii7s65dWMwQy4qt2UtLJm_MAm0ik3H8" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-i18n="kit_drive_link">Clean Master Showcase (Drive) ↗</a>
+                <a href="https://github.com/Xinyuan-Lu/the-last-memory-auction" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-i18n="kit_github_link">GitHub Source &amp; Docs ↗</a>
+              </div>
+              <p class="store-status-note" data-i18n="kit_creem_note">Creem commercial store (<strong>Will Lu Studio</strong>) launches live once payout KYC verification completes.</p>
+            </div>
+          </article>
+
+          <!-- ENGINE 2: HIRE / COMMISSION (B2B & FREELANCE) -->
+          <article class="commission-panel" id="commission" aria-labelledby="commission-title">
+            <h3 class="panel-title" id="commission-title" data-i18n="commission_title">Commission a Vertical Short or Pilot</h3>
+            <p class="panel-subtitle" data-i18n="commission_subtitle">
+              End-to-end production rendered on commercially cleared tiers: locked 2K character sheets approved before video generation, multi-speaker acting, original score, and broadcast 9:16 delivery.
+            </p>
+
+            <div class="tier-list">
+              <div class="tier-row">
+                <h4 class="tier-name" data-i18n="tier1_name">AI Ad or Micro-Scene</h4>
+                <span class="tier-price">$49</span>
+                <p class="tier-desc" data-i18n="tier1_desc">
+                  15 to 30 second scroll-stopping vertical hook scene or AI UGC ad with 1 to 2 locked 2K character sheets, voiceover, original BGM, SFX, and burned-in mobile-safe subtitles.
+                </p>
+                <p class="tier-meta" data-i18n="tier1_meta">2-day delivery · 1 revision · Commercial clearance included</p>
+              </div>
+
+              <div class="tier-row">
+                <h4 class="tier-name" data-i18n="tier2_name">60s Branded Vertical Short</h4>
+                <span class="tier-price">$149</span>
+                <p class="tier-desc" data-i18n="tier2_desc">
+                  Full 60 to 90 second standalone episode (8 to 12 shots) or 5-hook paid ad variant batch with 2 to 3 locked 2K character sheets, multi-speaker voice acting, -14 LUFS master, .srt, and vertical key-art poster.
+                </p>
+                <p class="tier-meta" data-i18n="tier2_meta">4-day delivery · 2 revisions (storyboard lock + final) · Full commercial rights</p>
+              </div>
+
+              <div class="tier-row">
+                <h4 class="tier-name" data-i18n="tier3_name">3-Episode Micro-Drama Pilot Package</h4>
+                <span class="tier-price">$399</span>
+                <p class="tier-desc" data-i18n="tier3_desc">
+                  Three complete 60 to 90 second vertical episodes built for ReelShort, DramaBox, or brand launches, with up to 4 locked 2K character sheets, Season 1 paywall cliffhanger map, clean + subtitled masters, and source prompt bible.
+                </p>
+                <p class="tier-meta" data-i18n="tier3_meta">7-day delivery · 3 revisions · Full commercial chain-of-title</p>
+              </div>
+            </div>
+
+            <div class="cn-b2b-block">
+              <h4 class="cn-b2b-title" data-i18n="cn_b2b_title">中文 B2B 漫剧精修与出海短剧定制</h4>
+              <p class="cn-b2b-copy" data-i18n="cn_b2b_copy">
+                支持国内漫剧工作室与出海短剧团队直签：<strong>单镜精修 / 不崩脸修复 ¥80–150/镜</strong> · <strong>30秒 9:16 商业样片 ¥999/条</strong> · <strong>3集双语出海试播包 ¥2,999/套</strong>（标准 30% / 40% / 30% 里程碑交付，拒绝盲抽废片）。
+              </p>
+            </div>
+
+            <form class="brief-builder" id="brief-form">
+              <div>
+                <span class="brief-label" data-i18n="brief_tier_label">Select package or inquiry type</span>
+                <div class="brief-select-group" role="radiogroup" aria-label="Service package">
+                  <input class="brief-radio" type="radio" name="tier" id="pkg-49" value="$49 AI Ad / Micro-Scene">
+                  <label class="brief-option" for="pkg-49">$49 Micro-Scene</label>
+
+                  <input class="brief-radio" type="radio" name="tier" id="pkg-149" value="$149 60s Branded Vertical Short" checked>
+                  <label class="brief-option" for="pkg-149">$149 60s Short</label>
+
+                  <input class="brief-radio" type="radio" name="tier" id="pkg-399" value="$399 3-Episode Micro-Drama Pilot Package">
+                  <label class="brief-option" for="pkg-399">$399 3-Ep Pilot</label>
+
+                  <input class="brief-radio" type="radio" name="tier" id="pkg-cn" value="中文 B2B 漫剧精修 (¥80–150/镜) / 商业样片">
+                  <label class="brief-option" for="pkg-cn">¥80–150/镜 漫剧精修</label>
+
+                  <input class="brief-radio" type="radio" name="tier" id="pkg-kit" value="AI Vertical Drama Studio Kit v1 Inquiry">
+                  <label class="brief-option" for="pkg-kit">Studio Kit v1</label>
+                </div>
+              </div>
+
+              <div>
+                <label class="brief-label" for="brief-notes" data-i18n="brief_notes_label">Genre, target platform, or concept summary</label>
+                <textarea class="brief-textarea" id="brief-notes" placeholder="Example: Cyberpunk thriller 60s pilot for YouTube Shorts, 2 main characters, English VO..."></textarea>
+              </div>
+
+              <div class="brief-actions">
+                <button type="submit" class="btn-primary btn-cyan" id="brief-submit-btn" data-issue-url="https://github.com/Xinyuan-Lu/the-last-memory-auction/issues/new" data-i18n="brief_cta">Copy Brief &amp; Open GitHub Inquiry</button>
+                <a href="https://github.com/Xinyuan-Lu/the-last-memory-auction/issues/new?title=AI%20Short%20Drama%20Commission%20Inquiry" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="direct-inquiry-link" data-i18n="brief_direct_cta">Open GitHub Issue Directly ↗</a>
+                <p class="brief-feedback" id="brief-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">© 2026 Obsidian Vertical Studio · Created &amp; Directed by Will · The Last Memory Auction</span>
+      <div class="footer-links">
+        <a href="#screening" data-i18n="nav_watch">Episode 1</a>
+        <a href="#world" data-i18n="nav_world">Characters</a>
+        <a href="#pipeline" data-i18n="nav_pipeline">Pipeline</a>
+        <a href="#studio-kit" data-i18n="nav_kit">Studio Kit</a>
+        <a href="#commission" data-i18n="nav_hire">Commission</a>
+        <a href="https://www.youtube.com/watch?v=83F1fBae5vY" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a href="https://github.com/Xinyuan-Lu/the-last-memory-auction" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      function updateHeader() {
+        if (window.scrollY > 36) {
+          header.classList.add('is-scrolled');
+        } else {
+          header.classList.remove('is-scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      var i18n = {
+        en: {
+          nav_watch: 'Episode 1',
+          nav_world: 'Characters',
+          nav_pipeline: 'Pipeline',
+          nav_kit: 'Studio Kit',
+          nav_hire: 'Commission',
+          hero_title: 'THE LAST MEMORY AUCTION',
+          hero_lead: '<strong>Episode 1: Bid #409.</strong> When stolen human memories are sold to masked elites, rogue archivist Lin puts the auctioneer\'s erased crime on the block.',
+          hero_cta: 'Watch Episode 1',
+          watch_youtube_full: 'Watch on YouTube (2:21) ↗',
+          watch_youtube_shorts: 'YouTube Shorts ↗',
+          quick_kling_cut: 'Watch 0:52 Kling 4.5 Cut ↗',
+          quick_chroma_vote: 'Vote Live on Chroma Awards S2 ↗',
+          dossier_title: 'Every stolen memory leaves a scar.',
+          dossier_copy: 'Inside the rain-lashed glass dome of the Obsidian Memory Auction Hall, master auctioneer Julian Vance unveils Lot #409: seven uncut minutes ripped from Lin\'s vanished brother on the night of the Sector 9 Blackout. Outbid at eight million credits, Lin unveils Lot #410, Vance\'s own surgically erased order, and vaults onto the open neural broadcast lens.',
+          dossier_quote: '"Hand over four-zero-nine. Going once, Julian. Tell me what your own innocence is worth."',
+          laurel_chroma: 'Vote Live on Entry Page ↗',
+          laurel_kling: 'Watch 0:52 Special Cut ↗',
+          laurel_flick: 'AI Vertical Drama',
+          spec_budget: '<strong>$0.00</strong> Production Spend',
+          spec_ip: '<strong>100%</strong> Original Score &amp; IP',
+          stills_heading: 'Episode 1 Frame Gallery (2K Raw Frames)',
+          stills_intro: 'Unretouched native 9:16 2K keyframes straight from Episode 1 production—anchored to our character sheets before motion rendering in Kling 4.5 and Veo 3.1.',
+          still_s03_meta: 'Shot S03 · Beat 1 · Lot #409',
+          still_s03_title: 'Vance Presents Lot #409',
+          still_s03_caption: 'Beneath the rain-lashed glass dome, Julian Vance unveils seven stolen minutes ripped from the night Sector 9 went dark.',
+          still_s08_meta: 'Shot S08 · Beat 3 · The Twist',
+          still_s08_title: 'Counter-Bid: Lot #410',
+          still_s08_caption: 'Outbid in credits, Lin raises the cracked crimson-gold vial pulled from Sector 9 ash—Vance\'s own erased blackout order.',
+          still_s14_meta: 'Shot S14 · Beat 4 · Cliffhanger',
+          still_s14_title: 'Going Once, Julian',
+          still_s14_caption: 'Poised over the live neural broadcast lens in neon rain, Lin forces Vance to name the price of his own innocence.',
+          world_heading: 'Locked Characters and the Obsidian World',
+          world_intro: 'Every frame in the series anchors to three native 9:16 2K visual plates, preserving exact wardrobe clasps, lighting chemistry, and architectural symmetry across multi-model video shots.',
+          lin_name: 'Lin',
+          lin_role: 'Rogue Memory Archivist · Counter-Bid Lot #410',
+          lin_desc: 'Anchored by a glowing silver crescent hairpin, rain-dark crimson trench coat, and luminous amber eyes. She carries Lot #410, a hairline-cracked crimson-gold vial pulsing with the crime Julian Vance paid to erase.',
+          vance_name: 'Julian Vance',
+          vance_role: 'Master Auctioneer · Obsidian House Lot #409',
+          vance_desc: 'Slicked-back silver-white hair, cold ice-blue gaze, and a tailored charcoal high-collar suit marked by a gold diamond pin. Behind his velvet composure hides the architect of the Sector 9 Blackout.',
+          hall_name: 'The Obsidian Memory Auction Hall',
+          hall_role: 'Sector 9 Arena · Neural Broadcast Dome',
+          hall_desc: 'A towering gothic-cyberpunk glass dome pelted by neon rain. Shadowed multi-tier balconies hold masked gilded elites overlooking a wet black-marble floor and its open cyan neural emitter ring.',
+          arc_heading: 'Season 1 Opening Arc: Episodes 1 to 3',
+          ep1_meta: 'Episode 1 · 02:21 · Pilot Complete',
+          ep1_title: 'Bid #409',
+          ep1_copy: 'Lin crashes the Obsidian House to reclaim her brother Ren\'s final seven minutes. Outbid at eight million, she reveals Vance\'s excised blackout order and leaps onto the live broadcast lens as lockdown shutters slam shut.',
+          ep2_meta: 'Episode 2 · 02:15 · Next Release',
+          ep2_title: 'The Broadcast Lens',
+          ep2_copy: 'A Syndicate sniper sweep shatters Lot #410 mid-trade, streaming eleven seconds of Vance\'s crime into the balcony. Escaping through flooded shafts with #409, Lin decodes Ren\'s last memory and spots the City Chancellor\'s crest on the kill-key.',
+          ep3_meta: 'Episode 3 · 02:20 · Paywall Hook',
+          ep3_title: 'The Seventh Vial',
+          ep3_copy: 'Hunted for a 20-million-credit bounty, Lin learns Ren is sedated alive inside a Blanking Ward. A disgraced Julian Vance offers a desperate truce to survive the purge, revealing Vial #1 holds Lin\'s own erased childhood.',
+          pipeline_heading: 'Zero-Budget Multi-Model Vertical Pipeline',
+          pipeline_intro: 'Built to solve the three failure points of solo AI filmmaking: drifting character faces, costly wasted renders, and tedious manual post-production. Every stage runs cleanly from prompt bible to broadcast master.',
+          stage1_title: '2K Character Lock',
+          stage1_desc: 'Generate three native 9:16 2K reference sheets plus 14 storyboard keyframes with a strict 4-anchor visual lock before spending a single video credit.',
+          stage2_title: 'Multi-Model Motion',
+          stage2_desc: 'Match each beat to its strongest engine: PixVerse V6 (720P, watermark-free) for the cold-open hook, Veo 3.1 for sweeping dome and flashback motion, and Kling 4.5 Preview for dramatic acting close-ups.',
+          stage3_title: 'Original Score and SFX',
+          stage3_desc: 'Pair a Content-ID-free 3-act D-minor 92 BPM soundtrack with word-timed multi-speaker dialogue stems and 12 procedural stereo SFX synthesized in pure NumPy.',
+          stage4_title: 'Automated 9:16 Mastering',
+          stage4_desc: 'One command composites 2.5D rain depth, mobile-safe karaoke ASS subtitles, BGM sidechain ducking, two-pass -14 LUFS loudness mastering, and clean plus contest cuts.',
+          metric1_label: 'Tested out-of-pocket production budget',
+          metric2_label: '4-act thriller pacing in 140.7 seconds',
+          metric3_label: 'Two-pass broadcast audio & -1.0 dBTP peak',
+          metric4_label: 'Native vertical H.264 master at 30 fps',
+          monetization_heading: 'Own the Studio Kit or Commission Your Pilot',
+          monetization_intro: 'Download the exact runnable pipeline behind Episode 1 to direct your own vertical dramas, or partner with Obsidian Studio for rapid commercial AI shorts, UGC ad batches, and 3-episode B2B pilots.',
+          kit_title: 'AI Vertical Drama Studio Kit v1',
+          kit_subtitle: 'Instant zip download with our full prompt architecture, character consistency bible, and automated Python + FFmpeg vertical assembly code. Commercial use cleared for your own films and client work.',
+          kit_f1: 'Zero-budget 2-Character Consistency Bible with free-credit rationing matrix and commercial rights cheat sheet.',
+          kit_f2: 'Reskinnable 16-Shot Vertical Drama Storyboard & Prompt Pack plus 3-act Content-ID-free BGM prompts.',
+          kit_f3: 'Runnable Python + FFmpeg pipeline (generate_voices.py and assemble.py) with 12 procedural stereo SFX, karaoke ASS captions, and -14 LUFS mastering.',
+          kit_f4: 'Bonus English and Chinese Freelance Gig & B2B 3-Episode Pilot Pitch Kit ready for immediate use.',
+          kit_price_note: 'Gumroad PWYW · Creem Commercial · 中文版 ¥29.9',
+          kit_cta: 'Get Studio Kit v1 on Gumroad ↗',
+          kit_drive_link: 'Clean Master Showcase (Drive) ↗',
+          kit_github_link: 'GitHub Source &amp; Docs ↗',
+          kit_creem_note: 'Creem commercial store (<strong>Will Lu Studio</strong>) launches live once payout KYC verification completes.',
+          commission_title: 'Commission a Vertical Short or Pilot',
+          commission_subtitle: 'End-to-end production rendered on commercially cleared tiers: locked 2K character sheets approved before video generation, multi-speaker acting, original score, and broadcast 9:16 delivery.',
+          tier1_name: 'AI Ad or Micro-Scene',
+          tier1_desc: '15 to 30 second scroll-stopping vertical hook scene or AI UGC ad with 1 to 2 locked 2K character sheets, voiceover, original BGM, SFX, and burned-in mobile-safe subtitles.',
+          tier1_meta: '2-day delivery · 1 revision · Commercial clearance included',
+          tier2_name: '60s Branded Vertical Short',
+          tier2_desc: 'Full 60 to 90 second standalone episode (8 to 12 shots) or 5-hook paid ad variant batch with 2 to 3 locked 2K character sheets, multi-speaker voice acting, -14 LUFS master, .srt, and vertical key-art poster.',
+          tier2_meta: '4-day delivery · 2 revisions (storyboard lock + final) · Full commercial rights',
+          tier3_name: '3-Episode Micro-Drama Pilot Package',
+          tier3_desc: 'Three complete 60 to 90 second vertical episodes built for ReelShort, DramaBox, or brand launches, with up to 4 locked 2K character sheets, Season 1 paywall cliffhanger map, clean + subtitled masters, and source prompt bible.',
+          tier3_meta: '7-day delivery · 3 revisions · Full commercial chain-of-title',
+          cn_b2b_title: '中文 B2B 漫剧精修与出海短剧定制',
+          cn_b2b_copy: '支持国内漫剧工作室与出海短剧团队直签：<strong>单镜精修 / 不崩脸修复 ¥80–150/镜</strong> · <strong>30秒 9:16 商业样片 ¥999/条</strong> · <strong>3集双语出海试播包 ¥2,999/套</strong>（标准 30% / 40% / 30% 里程碑交付，拒绝盲抽废片）。',
+          brief_tier_label: 'Select package or inquiry type',
+          brief_notes_label: 'Genre, target platform, or concept summary',
+          brief_placeholder: 'Example: Cyberpunk thriller 60s pilot for YouTube Shorts, 2 main characters, English VO...',
+          brief_cta: 'Copy Brief &amp; Open GitHub Inquiry',
+          brief_direct_cta: 'Open GitHub Issue Directly ↗',
+          brief_copied: 'Project brief copied & prefilled GitHub Inquiry opened in a new tab.',
+          brief_ready: 'Prefilled GitHub Inquiry opened with your selected package.',
+          footer_copy: '© 2026 Obsidian Vertical Studio · Created & Directed by Will · The Last Memory Auction'
+        },
+        zh: {
+          nav_watch: '第1集正片',
+          nav_world: '角色与世界观',
+          nav_pipeline: '零成本管线',
+          nav_kit: '工作室工具包',
+          nav_hire: '接单与B2B合作',
+          hero_title: '最后记忆拍卖行',
+          hero_lead: '<strong>第1集：409号拍品。</strong>在雨夜都市将人类记忆装瓶拍卖的地下厅堂，前档案员林把拍卖师亲手切除的罪证端上了拍卖台。',
+          hero_cta: '观看第1集正片',
+          watch_youtube_full: '在 YouTube 观看完整版 (2:21) ↗',
+          watch_youtube_shorts: 'YouTube Shorts 竖屏版 ↗',
+          quick_kling_cut: '观看 0:52 可灵 4.5 特别剪辑 ↗',
+          quick_chroma_vote: '前往 Chroma Awards S2 实时投票 ↗',
+          dossier_title: '每一段被窃取的记忆，都会留下伤疤。',
+          dossier_copy: '在暴雨倾盆的黑曜石记忆拍卖厅穹顶之下，首席拍卖师朱利安·万斯亮出409号拍品：第九区大停电之夜从林失踪弟弟脑中抽走的七分钟。面对八百万星币的竞价与冷嘲热讽，林亮出裂开的赤金记忆瓶410号，那是朱利安花钱从自己脑中切除的黑幕罪证，并纵身跃上全城直播神经发射台。',
+          dossier_quote: '「交出409号。第一次落槌，朱利安。告诉我，你自己的清白值多少钱？」',
+          laurel_chroma: '动画赛道 · 点击实时投票 ↗',
+          laurel_kling: '可灵 4.5 · 观看 0:52 参赛版 ↗',
+          laurel_flick: 'AI 竖屏短剧单元',
+          spec_budget: '<strong>¥0</strong> 实测现金制作成本',
+          spec_ip: '<strong>100%</strong> 原创配乐与版权IP',
+          stills_heading: '第1集 2K 原始分镜画廊（实拍关键帧）',
+          stills_intro: '来自第1集制作管线的原生 9:16 2K 无修分镜关键帧——进入可灵 4.5 与 Veo 3.1 动态渲染前即已锁死角色五官、服化道与赛博霓虹光影。',
+          still_s03_meta: '镜头 S03 · 第一幕 · 409号拍品',
+          still_s03_title: '万斯举起409号记忆瓶',
+          still_s03_caption: '暴雨冲刷的彩绘穹顶之下，首席拍卖师朱利安·万斯在全息拍卖台前亮出第九区停电之夜被抽离的七分钟。',
+          still_s08_meta: '镜头 S08 · 第三幕 · 致命反转',
+          still_s08_title: '林亮出反击拍品410号',
+          still_s08_caption: '面对八百万星币压迫，林高举从第九区灰烬中夺回的赤金裂瓶410号——那是万斯花钱从自己脑中切除的停电密令。',
+          still_s14_meta: '镜头 S14 · 第四幕 · 终极悬念',
+          still_s14_title: '第一次落槌，朱利安',
+          still_s14_caption: '霓虹暴雨之中，林将410号悬于全城神经直播镜头之上，逼迫万斯为自己的清白开价。',
+          world_heading: '双主角 2K 视觉锁定与黑曜石世界观',
+          world_intro: '全剧所有镜头严格锚定三张原生 9:16 2K 参考母图，在跨模型图生视频中稳定保持发饰、服饰金属扣、光影质感与哥特赛博建筑比例。',
+          lin_name: '林 (Lin)',
+          lin_role: '前记忆档案员 · 反击拍品 410号',
+          lin_desc: '左侧微光银月发卡、雨湿绯红高领风衣与琥珀锐眸。她手握布满裂纹的赤金记忆瓶410号，里面封存着朱利安当年亲口下达停电指令的罪证。',
+          vance_name: '朱利安·万斯 (Julian Vance)',
+          vance_role: '黑曜石首席拍卖师 · 409号拍品持有者',
+          vance_desc: '银白背头垂落一缕额发，冰蓝冷眸配炭黑高领礼服与菱形金徽。优雅傲慢的拍卖台假面背后，藏着第九区大停电的真正推手。',
+          hall_name: '黑曜石记忆拍卖厅',
+          hall_role: '第九区地下穹顶 · 神经全息直播台',
+          hall_desc: '被霓虹暴雨冲刷的哥特彩绘玻璃穹顶，层叠阴影包厢坐满金面具权贵，湿滑黑曜石大理石中央悬浮着青色神经全息拍卖圆环。',
+          arc_heading: '第一季开篇三集主线悬念（Ep 1–3）',
+          ep1_meta: '第1集 · 02:21 · 试播成片已完结',
+          ep1_title: '409号拍品 (Bid #409)',
+          ep1_copy: '林闯入黑曜石拍卖厅夺回弟弟任的最后七分钟。在八百万竞价压迫下，她亮出410号赤金记忆瓶并跃上开放直播镜头，在穹顶封锁闸门落下瞬间发出致命倒计时。',
+          ep2_meta: '第2集 · 02:15 · 制作开发中',
+          ep2_title: '直播镜头 (The Broadcast Lens)',
+          ep2_copy: '辛迪加狙击突袭震裂410号记忆瓶，11秒停电密令瞬间泄露给全场权贵。林带着409号从泄洪通道逃生并解码弟弟最后的视线：递出停电密钥的金面具竟佩戴城市执政官纹章。',
+          ep3_meta: '第3集 · 02:20 · 付费卡点高潮',
+          ep3_title: '第七支记忆瓶 (The Seventh Vial)',
+          ep3_copy: '背负两千万通缉悬赏，林发现弟弟仍被镇静关押在黑狱清洗舱。沦为弃子的朱利安追踪而至，以金库权限换取危险结盟，并揭开1号记忆瓶封存的竟是林自己被抹去的童年。',
+          pipeline_heading: '零成本多模型竖屏电影制作管线',
+          pipeline_intro: '直击独立 AI 短剧三大痛点：角色换镜崩脸、盲抽浪费积分、后期手工剪辑耗时。从分镜提示词到广播级竖屏成片，全流程可复现、可自动化。',
+          stage1_title: '2K 角色视觉锁',
+          stage1_desc: '通过 Google Flow Nano Banana 3 生成三张 9:16 2K 设定母图与14张分镜关键帧，先锁脸定调再生成动态，避免盲抽废片。',
+          stage2_title: '多模型精准分工',
+          stage2_desc: '按镜头发挥各模型强项：PixVerse V6（720P 无水印）负责 3 秒高能冷开场，Veo 3.1 负责大场景与闪回运镜，可灵 Kling 4.5 负责特写情绪表演与悬念卡点。',
+          stage3_title: '原创配乐与拟音',
+          stage3_desc: 'Gemini 创作 D 小调 92 BPM 无版权三幕式原声配乐，搭配逐字时间戳多角色配音与纯 NumPy 合成的12种原创立体声电影音效。',
+          stage4_title: 'Python + FFmpeg 一键母版',
+          stage4_desc: '一行命令自动完成 2.5D 雨丝景深合成、手机防遮挡卡拉OK字幕、人声侧链闪避、双通道 -14 LUFS 响度标准化及多赛事版本批量导出。',
+          metric1_label: '实测现金制作成本（全免费额度跑通）',
+          metric2_label: '140.7秒四幕式高密度微短剧节奏',
+          metric3_label: '双通道广播级响度与 -1.0 dBTP 峰值控制',
+          metric4_label: '原生 9:16 竖屏 30fps H.264 高清母版',
+          monetization_heading: '获取同款工作室工具包，或委托定制商业样片',
+          monetization_intro: '你可以直接下载第1集背后的完整 Prompt 与自动化剪辑源码独立出片，也可以预约 Obsidian Studio 为你的品牌、漫剧项目或海外短剧平台快速交付商业级竖屏成片。',
+          kit_title: 'AI 竖屏短剧工作室工具包 v1',
+          kit_subtitle: '拍下即得完整压缩包：角色一致性手册、16镜可换皮分镜包与可直接运行的 Python + FFmpeg 竖屏成片源码，附带作品与甲方项目商用授权。',
+          kit_f1: '零成本双主角不崩脸圣经：4锚点视觉锁定法、免费积分分配表与商业版权避坑清单。',
+          kit_f2: '16镜可套用竖屏爆款短剧分镜 Prompt 包 + 3幕无版权风险纯原创 BGM 提示词。',
+          kit_f3: '可运行 Python + FFmpeg 管线（generate_voices.py / assemble.py）：12种程序化立体声音效、动态ASS字幕与 -14 LUFS 自动母带。',
+          kit_f4: '附赠中英双语 Upwork/Fiverr/闲鱼/小红书接单文案与海外 B2B 三集试播提案邮件模板。',
+          kit_price_note: 'Gumroad 随喜 $9+ · Creem 商用 $19–$29 · 中文版 ¥29.9',
+          kit_cta: '前往 Gumroad 获取工具包 v1 ↗',
+          kit_drive_link: '纯净母版样片库 (Google Drive) ↗',
+          kit_github_link: 'GitHub 开源管线与文档 ↗',
+          kit_creem_note: 'Creem 商业版商店（<strong>Will Lu Studio</strong>）将在收款 KYC 审核完成后正式开放。',
+          commission_title: '定制竖屏短剧样片、广告与漫剧精修',
+          commission_subtitle: '商业订单全程采用可商用合规通道交付：先确认 2K 角色定妆与分镜图，再进入动态生成、多角色配音、原创配乐与广播级 9:16 成片交付。',
+          tier1_name: 'AI 剧情广告 / 高能单场景',
+          tier1_desc: '15–30秒吸睛竖屏开场或 AI UGC 投流广告，含1–2张锁定 2K 角色图、情感配音、无版权配乐音效与防遮挡动态字幕。',
+          tier1_meta: '2天交付 · 含1轮修改 · 商业授权交付',
+          tier2_name: '60秒品牌竖屏短剧 / 5钩子广告测试组',
+          tier2_desc: '60–90秒完整独立单集（8–12镜）或5组前3秒钩子投流变体，含2–3张 2K 角色设定、多角色配音、-14 LUFS 母版、.srt 字幕与竖屏主视觉海报。',
+          tier2_meta: '4天交付 · 2轮确认（分镜锁稿 + 终剪）· 完整商业授权',
+          tier3_name: '3集海外微短剧试播包',
+          tier3_desc: '面向 ReelShort / DramaBox 提案或品牌发布：3×60–90秒完整竖屏样片、最多4位 2K 角色锁定、13集付费卡点大纲、纯净/字幕双母版与源分镜圣经。',
+          tier3_meta: '7天交付 · 3轮里程碑确认 · 完整商业版权链',
+          cn_b2b_title: '国内 B2B 漫剧精修与直签报价',
+          cn_b2b_copy: '面向国内漫剧工作室、MCN 与出海短剧团队：<strong>单镜精修 / 不崩脸修复 ¥80–150/镜</strong> · <strong>30秒 9:16 商业样片 ¥999/条</strong> · <strong>3集双语出海试播包 ¥2,999/套</strong>（标准 30% 定金 / 40% 定妆分镜 / 30% 尾款原片）。',
+          brief_tier_label: '选择合作套餐或咨询类型',
+          brief_notes_label: '填写你的题材、目标平台或需求简介',
+          brief_placeholder: '例如：出海赛博悬疑 60秒竖屏试播片，双主角，英文配音+字幕，计划投放 YouTube Shorts...',
+          brief_cta: '复制需求单并打开 GitHub 咨询',
+          brief_direct_cta: '直接提交 GitHub 合作需求 ↗',
+          brief_copied: '项目需求单已复制，并已在新标签页打开预填的 GitHub 合作工单。',
+          brief_ready: '已按所选套餐在新标签页打开 GitHub 合作工单。',
+          footer_copy: '© 2026 Obsidian Vertical Studio · 导演与独立制作 Will · 《最后记忆拍卖行》'
+        }
+      };
+
+      var currentLang = 'en';
+      var btnEn = document.getElementById('lang-en');
+      var btnZh = document.getElementById('lang-zh');
+      var notesInput = document.getElementById('brief-notes');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+        btnZh.setAttribute('aria-pressed', String(lang === 'zh'));
+        var dict = i18n[lang];
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            nodes[i].innerHTML = dict[key];
+          }
+        }
+        if (notesInput && dict.brief_placeholder) {
+          notesInput.placeholder = dict.brief_placeholder;
+        }
+      }
+
+      btnEn.addEventListener('click', function () { applyLanguage('en'); });
+      btnZh.addEventListener('click', function () { applyLanguage('zh'); });
+
+      var briefForm = document.getElementById('brief-form');
+      var briefFeedback = document.getElementById('brief-feedback');
+      var briefSubmitBtn = document.getElementById('brief-submit-btn');
+      var directInquiryLink = document.getElementById('direct-inquiry-link');
+
+      if (briefForm) {
+        briefForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var selected = briefForm.querySelector('input[name="tier"]:checked');
+          var tierVal = selected ? selected.value : '$149 60s Branded Vertical Short';
+          var notes = notesInput ? notesInput.value.trim() : '';
+          var summary = 'Obsidian Vertical Studio Inquiry\nPackage: ' + tierVal + '\nProject Notes: ' + (notes || '(To be discussed)');
+          var issueBase = (briefSubmitBtn && briefSubmitBtn.getAttribute('data-issue-url'))
+            || 'https://github.com/Xinyuan-Lu/the-last-memory-auction/issues/new';
+          var issueUrl = issueBase
+            + '?title=' + encodeURIComponent('AI Short Drama Commission Inquiry: ' + tierVal)
+            + '&body=' + encodeURIComponent(summary);
+
+          if (directInquiryLink) {
+            directInquiryLink.setAttribute('href', issueUrl);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary).then(function () {
+              briefFeedback.textContent = i18n[currentLang].brief_copied;
+            }).catch(function () {
+              briefFeedback.textContent = i18n[currentLang].brief_ready;
+            });
+          } else {
+            briefFeedback.textContent = i18n[currentLang].brief_ready;
+          }
+
+          window.open(issueUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
